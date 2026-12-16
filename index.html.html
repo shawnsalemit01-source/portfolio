@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="void">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shawn Salem — Senior Data Engineer &amp; Data Solutions Architect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    [data-theme="void"] {
+      --bg: #030508;
+      --surface: #090E17;
+      --elevated: #101827;
+      --ink: #F1F5F9;
+      --ink-soft: #CBD5E1;
+      --ink-mute: #64748B;
+      --wire: #1E293B;
+      --wire-strong: #334155;
+      --cyan: #00F0FF;
+      --cyan-soft: rgba(0, 240, 255, 0.12);
+      --amber: #FF5E1A;
+      --amber-soft: rgba(255, 94, 26, 0.14);
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.75);
+    }
+
+    [data-theme="daylight"] {
+      --bg: #F2F5F9;
+      --surface: #FFFFFF;
+      --elevated: #E2E8F0;
+      --ink: #0F172A;
+      --ink-soft: #334155;
+      --ink-mute: #64748B;
+      --wire: #CBD5E1;
+      --wire-strong: #94A3B8;
+      --cyan: #0284C7;
+      --cyan-soft: rgba(2, 132, 199, 0.11);
+      --amber: #EA580C;
+      --amber-soft: rgba(234, 88, 12, 0.12);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.12);
+      --shadow: 0 14px 36px -12px rgba(15, 23, 42, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      background-image:
+        linear-gradient(to right, rgba(100, 116, 139, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(100, 116, 139, 0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Sticky Top Command Header */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--wire);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .theme-btn {
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--wire-strong);
+      background: var(--elevated);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--cyan);
+    }
+
+    /* Panels & Cards */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--wire);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Hero Section */
+    .hero-sec {
+      padding: 1.75rem 0 1rem;
+    }
+
+    .hero-card {
+      padding: 2rem;
+    }
+
+    .hero-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero-h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-h1 span {
+      color: var(--cyan);
+    }
+
+    .hero-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--amber);
+      margin-top: 0.5rem;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-desc {
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+      max-width: 72ch;
+      margin-top: 1rem;
+    }
+
+    .hero-desc strong {
+      color: var(--ink);
+    }
+
+    .hero-bottom-bar {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--wire);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .contact-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+    }
+
+    .contact-pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      background: var(--elevated);
+      border: 1px solid var(--wire);
+    }
+
+    .action-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .btn-primary {
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      background: var(--cyan);
+      color: #030508;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      background: var(--elevated);
+      color: var(--ink);
+      border: 1px solid var(--wire-strong);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* Live Telemetry Deck (Below Hero) */
+    .telemetry-deck {
+      margin-top: 1.25rem;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+
+    .kpi-box {
+      background: var(--elevated);
+      border: 1px solid var(--wire);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-mute);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.35rem;
+    }
+
+    .kpi-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin: 0.3rem 0 0.15rem;
+    }
+
+    .kpi-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem;
+      color: var(--ink-soft);
+    }
+
+    .waveform-box {
+      background: var(--elevated);
+      border: 1px solid var(--wire);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    canvas#sparklineCanvas {
+      width: 100%;
+      height: 62px;
+      display: block;
+      margin-top: 0.4rem;
+    }
+
+    /* Diagram #1: Live Data Fabric & Stream Control Deck */
+    .fabric-card {
+      margin-top: 1.25rem;
+      overflow: hidden;
+    }
+
+    .fabric-toolbar {
+      padding: 1rem 1.5rem;
+      background: var(--elevated);
+      border-bottom: 1px solid var(--wire);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .ctrl-btn {
+      padding: 0.45rem 0.85rem;
+      border-radius: 9px;
+      border: 1px solid var(--wire-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .ctrl-btn.active-cyan {
+      background: var(--cyan);
+      color: #030508;
+      border-color: var(--cyan);
+    }
+
+    .ctrl-btn.active-amber {
+      background: var(--amber);
+      color: #FFFFFF;
+      border-color: var(--amber);
+    }
+
+    .svg-wrap {
+      padding: 1.25rem;
+      overflow-x: auto;
+      background: var(--surface);
+    }
+
+    @keyframes wireDash {
+      to { stroke-dashoffset: -36; }
+    }
+
+    .wire-normal {
+      stroke-dasharray: 6 6;
+      animation: wireDash 1.4s linear infinite;
+    }
+
+    .wire-burst {
+      stroke-dasharray: 8 4;
+      animation: wireDash 0.45s linear infinite;
+    }
+
+    .wire-fault {
+      stroke-dasharray: 4 8;
+      animation: wireDash 2.6s linear infinite;
+    }
+
+    .fabric-bottom-grid {
+      padding: 1.25rem 1.5rem;
+      background: var(--elevated);
+      border-top: 1px solid var(--wire);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .sub-box {
+      background: var(--surface);
+      border: 1px solid var(--wire);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .log-feed {
+      height: 145px;
+      overflow-y: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--ink-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Interactive Runtime Execution Console */
+    .console-sec {
+      padding: 1.25rem 1.5rem;
+      background: var(--surface);
+      border-top: 1px solid var(--wire);
+    }
+
+    .console-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 0.85rem;
+    }
+
+    pre.code-pane {
+      background: var(--bg);
+      border: 1px solid var(--wire);
+      border-radius: 12px;
+      padding: 0.9rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      margin-top: 0.5rem;
+    }
+
+    /* Section Headers */
+    section.block {
+      padding: 3rem 0 0.5rem;
+    }
+
+    .block-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--wire);
+    }
+
+    .block-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .block-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 700;
+    }
+
+    /* Diagram #2: 4-Project Execution Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 1.25rem;
+    }
+
+    .proj-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .proj-tab {
+      text-align: left;
+      padding: 1rem;
+      border-radius: 14px;
+      border: 1px solid var(--wire);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .proj-tab.active {
+      border-color: var(--cyan);
+      background: var(--elevated);
+    }
+
+    .stages-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin: 1.15rem 0;
+    }
+
+    .stage-node {
+      background: var(--elevated);
+      border: 1px solid var(--wire);
+      border-radius: 12px;
+      padding: 0.95rem;
+      transition: all 0.25s;
+    }
+
+    .stage-node.active-step {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px var(--cyan-soft);
+      transform: translateY(-2px);
+    }
+
+    /* Career Experience */
+    .exp-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .exp-card {
+      padding: 1.65rem;
+      border-left: 4px solid var(--cyan);
+    }
+
+    .exp-card.amber-border { border-left-color: var(--amber); }
+    .exp-card.emerald-border { border-left-color: var(--emerald); }
+
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .exp-bullets {
+      padding-left: 1.2rem;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .exp-bullets strong {
+      color: var(--ink);
+    }
+
+    /* Certifications & Education */
+    .cred-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .cred-card {
+      padding: 1.25rem;
+    }
+
+    /* Skills Matrix */
+    .search-input {
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--wire-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      min-width: 270px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-card {
+      padding: 1.25rem;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.7rem;
+    }
+
+    .chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      background: var(--elevated);
+      border: 1px solid var(--wire);
+      color: var(--ink-soft);
+    }
+
+    /* Footer Contact Bar */
+    .footer-contact {
+      margin: 3rem 0 1.5rem;
+      padding: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    footer.site-foot {
+      border-top: 1px solid var(--wire);
+      padding: 1.5rem 0 2.5rem;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-mute);
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 200;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      background: var(--elevated);
+      border: 1px solid var(--cyan);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 980px) {
+      .telemetry-deck,
+      .fabric-bottom-grid,
+      .console-grid,
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stages-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <svg width="40" height="40" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <polygon points="22,2 40,12 40,32 22,42 4,32 4,12" fill="var(--elevated)" stroke="var(--cyan)" stroke-width="2"/>
+          <polygon points="22,7 35,14.5 35,29.5 22,37 9,29.5 9,14.5" fill="none" stroke="var(--amber)" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <text x="22" y="26.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--ink)">SS</text>
+        </svg>
+        <div>
+          <div class="brand-title">Shawn Salem</div>
+          <div class="brand-sub">Data Platform &amp; AI Solutions Architect</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#telemetry">Telemetry</a>
+        <a href="#fabric">Live Data Fabric</a>
+        <a href="#project-lab">Project Lab</a>
+        <a href="#experience">Experience</a>
+        <a href="#credentials">Certifications</a>
+        <a href="#skills">Skills</a>
+      </nav>
+
+      <button type="button" id="themeToggleBtn" class="theme-btn">Daylight Lab Mode</button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- 1. CLEAN FULL-WIDTH HERO INTRODUCTION -->
+    <section class="hero-sec">
+      <div class="panel hero-card">
+        <div class="hero-meta-top">
+          <span class="kicker-pill">DATA SOLUTIONS ARCHITECT // SAN FRANCISCO, CA 94102</span>
+          <span class="font-mono" style="font-size:0.75rem;color:var(--emerald);font-weight:700;">10+ YEARS EXPERIENCE · 5× CLOUD CERTIFIED</span>
+        </div>
+
+        <h1 class="hero-h1">Shawn <span>Salem</span></h1>
+        <div class="hero-sub">SENIOR DATA ENGINEER · DATA PLATFORM · DATABRICKS · PYSPARK · AZURE · SALESFORCE DATA 360 · DATA ARCHITECTURE</div>
+
+        <p class="hero-desc">
+          Senior Data Engineer and Data Solutions Architect with <strong>10+ years of experience</strong> building enterprise data platforms, distributed pipelines, cloud data solutions, and analytical systems. Hands-on mastery across <strong>Python, SQL, PySpark, Apache Spark, Azure Databricks, Delta Lake, Unity Catalog, Microsoft Fabric, OneLake, Snowflake, dbt, Airflow, Qlik Replicate, Kafka, Talend, NiFi, Fivetran, Matillion, and SSIS</strong>. Specialized in healthcare interoperability (<strong>EHR/EMR, FHIR R4, HL7 v2.x, C-CDA, US Core, USCDI, SNOMED CT, LOINC, RxNorm</strong>), <strong>Salesforce Data 360</strong>, <strong>Palantir Foundry</strong>, <strong>YAML/Protobuf Data Contracts</strong>, vector search (<strong>Milvus, Pinecone, Qdrant</strong>), and <strong>GraphRAG</strong> retrieval workflows.
+        </p>
+
+        <div class="hero-bottom-bar">
+          <div class="contact-pills">
+            <span class="contact-pill">San Francisco, CA 94102</span>
+            <span class="contact-pill">+1 (475) 285-9656</span>
+            <span class="contact-pill">shawnsalem.it01@gmail.com</span>
+            <span class="contact-pill">B.S. Computer Science (2012–2016)</span>
+          </div>
+          <div class="action-btns">
+            <a href="#project-lab" class="btn-primary">Launch 4-Project Lab</a>
+            <a href="#contact" class="btn-secondary">Direct Contact</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. LIVE INGESTION TELEMETRY WAVEFORM & REAL-TIME METRICS (BELOW HERO) -->
+      <div id="telemetry" class="panel telemetry-deck">
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">
+              <span>THROUGHPUT</span>
+              <span id="badgeMode" style="color:var(--emerald);font-weight:700;">NOMINAL</span>
+            </div>
+            <div id="valThroughput" class="kpi-val" style="color:var(--cyan);">43,222 evt/s</div>
+            <div class="kpi-sub">Kafka + Flink + Auto Loader</div>
+          </div>
+
+          <div class="kpi-box">
+            <div class="kpi-label"><span>E2E LATENCY (P99)</span></div>
+            <div id="valLatency" class="kpi-val" style="color:var(--emerald);">36 ms</div>
+            <div class="kpi-sub">Bronze → Gold Delta Lake</div>
+          </div>
+
+          <div class="kpi-box">
+            <div class="kpi-label"><span>PARTITION LAG</span></div>
+            <div id="valLag" class="kpi-val">0.02%</div>
+            <div id="valWorkers" class="kpi-sub" style="color:var(--cyan);">DBX Cluster: 8 Workers</div>
+          </div>
+
+          <div class="kpi-box">
+            <div class="kpi-label"><span>FHIR &amp; GRAPHRAG QPS</span></div>
+            <div id="valQps" class="kpi-val" style="color:var(--amber);">2,042 req/s</div>
+            <div id="valContract" class="kpi-sub" style="color:var(--emerald);">YAML Contracts: 100% PASS</div>
+          </div>
+        </div>
+
+        <div class="waveform-box">
+          <div class="kpi-label">
+            <span>LIVE INGESTION TELEMETRY WAVEFORM</span>
+            <span id="tickLabel" style="color:var(--cyan);font-weight:700;">● 800ms TICK</span>
+          </div>
+          <canvas id="sparklineCanvas" width="420" height="62"></canvas>
+        </div>
+      </div>
+
+      <!-- 3. DIAGRAM #1: INTERACTIVE LIVE DATA FABRIC & STREAM CONTROL DECK -->
+      <div id="fabric" class="panel fabric-card">
+        <div class="fabric-toolbar">
+          <div class="font-display" style="font-weight:700;font-size:0.95rem;letter-spacing:0.03em;">
+            LIVE DATA FABRIC // STREAM CONTROL DECK &amp; CONTRACT GUARDRAIL ENGINE
+          </div>
+          <div class="ctrl-group">
+            <button type="button" id="btnNominal" class="ctrl-btn active-cyan">Nominal Flow (43k evt/s)</button>
+            <button type="button" id="btnBurst" class="ctrl-btn">Traffic Burst (185k evt/s)</button>
+            <button type="button" id="btnFault" class="ctrl-btn" style="color:var(--amber);">⚡ Inject Schema Drift Fault</button>
+            <button type="button" id="btnPause" class="ctrl-btn">⏸ Pause Stream</button>
+          </div>
+        </div>
+
+        <div class="svg-wrap">
+          <svg viewBox="0 0 1180 390" width="100%" style="min-width:880px;display:block;" role="img" aria-label="Interactive Real-Time Data Fabric Diagram">
+            <!-- Animated Conduit Paths -->
+            <path class="fabric-wire wire-normal" d="M 255 68 C 340 68, 370 155, 435 170" fill="none" stroke="var(--emerald)" stroke-width="2.4"/>
+            <path class="fabric-wire wire-normal" d="M 255 182 C 340 182, 370 198, 435 202" fill="none" stroke="var(--cyan)" stroke-width="2.4"/>
+            <path class="fabric-wire wire-normal" d="M 255 296 C 340 296, 370 245, 435 235" fill="none" stroke="var(--amber)" stroke-width="2.4"/>
+
+            <path class="fabric-wire wire-normal" d="M 745 170 C 815 155, 845 68, 925 68" fill="none" stroke="var(--cyan)" stroke-width="2.4"/>
+            <path class="fabric-wire wire-normal" d="M 745 202 C 815 198, 845 182, 925 182" fill="none" stroke="var(--emerald)" stroke-width="2.4"/>
+            <path class="fabric-wire wire-normal" d="M 745 235 C 815 245, 845 296, 925 296" fill="none" stroke="var(--amber)" stroke-width="2.4"/>
+
+            <!-- Left Source Nodes -->
+            <g class="svg-node" data-title="EHR / EMR Clinical Interoperability & FastAPI Ingress" data-spec='{"standard":"FHIR R4 / HL7 v2.x / C-CDA","terminology":["SNOMED CT","LOINC","RxNorm"],"profile":"US Core & USCDI v3","mpi_matching":"ACTIVE"}' style="cursor:pointer;">
+              <rect x="18" y="28" width="237" height="80" rx="12" fill="var(--elevated)" stroke="var(--emerald)" stroke-width="1.8"/>
+              <text x="34" y="55" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--ink)">EHR/EMR &amp; FHIR R4</text>
+              <text x="34" y="75" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--emerald)">HL7 v2.x · C-CDA · USCDI · FastAPI</text>
+              <text x="34" y="93" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-mute)">SNOMED CT · LOINC · RxNorm</text>
+            </g>
+
+            <g class="svg-node" data-title="Event Streaming & Enterprise CDC Replication Mesh" data-spec='{"streaming":["Confluent Cloud","Apache Kafka","Apache Flink"],"cdc":["Qlik Replicate","Talend","Apache NiFi","Fivetran","Matillion"]}' style="cursor:pointer;">
+              <rect x="18" y="142" width="237" height="80" rx="12" fill="var(--elevated)" stroke="var(--cyan)" stroke-width="1.8"/>
+              <text x="34" y="169" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--ink)">Streaming &amp; CDC Mesh</text>
+              <text x="34" y="189" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--cyan)">Kafka · Flink · Confluent Cloud</text>
+              <text x="34" y="207" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-mute)">Qlik Replicate · NiFi · Fivetran</text>
+            </g>
+
+            <g id="contractGateNode" class="svg-node" data-title="Salesforce Data 360 & YAML / Protobuf Contract Gate" data-spec='contract: salesforce_data360_v3&#10;schema_format: YAML + Protobuf&#10;lineage: OpenLineage -> Atlan & Collibra&#10;quality_gate: Great Expectations' style="cursor:pointer;">
+              <rect id="contractGateRect" x="18" y="256" width="237" height="80" rx="12" fill="var(--elevated)" stroke="var(--amber)" stroke-width="1.8"/>
+              <text x="34" y="283" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--ink)">Salesforce Data 360</text>
+              <text x="34" y="303" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--amber)">YAML / Protobuf Data Contracts</text>
+              <text id="contractGateText" x="34" y="321" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--emerald)">GATE: 0 DRIFT VIOLATIONS</text>
+            </g>
+
+            <!-- Center Lakehouse Core -->
+            <g class="svg-node" data-title="Azure Databricks & Microsoft Fabric OneLake Core" data-spec='engines: [Azure Databricks, PySpark, Spark SQL, Rust/Scala UDFs]&#10;tables: [Delta Lake, Microsoft Fabric OneLake, Apache Iceberg]&#10;governance: Unity Catalog + Delta Sharing + Snowflake' style="cursor:pointer;">
+              <rect x="435" y="95" width="310" height="210" rx="18" fill="var(--elevated)" stroke="var(--cyan)" stroke-width="2.2"/>
+              <text x="590" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="var(--cyan)">MULTI-ENGINE LAKEHOUSE &amp; DATA MESH</text>
+              <text x="590" y="156" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19" fill="var(--ink)">Azure Databricks &amp; Fabric</text>
+              <text x="590" y="179" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--emerald)">Delta Lake · OneLake · Apache Iceberg</text>
+
+              <rect x="458" y="198" width="264" height="36" rx="8" fill="var(--surface)" stroke="var(--wire-strong)"/>
+              <text x="590" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-soft)">Unity Catalog · Delta Sharing · Snowflake</text>
+
+              <rect x="458" y="245" width="264" height="36" rx="8" fill="var(--surface)" stroke="var(--wire-strong)"/>
+              <text id="svgWorkerStatus" x="590" y="267" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--amber)">AUTOSCALE: 8 WORKERS ACTIVE</text>
+            </g>
+
+            <!-- Right Consumption Nodes -->
+            <g class="svg-node" data-title="GraphRAG, Vector Databases & Feature Stores" data-spec='vector_dbs: [Milvus, Pinecone, Qdrant]&#10;frameworks: [LangChain, LlamaIndex, GraphRAG]&#10;ml_infra: Feature Stores & Reusable ML Datasets' style="cursor:pointer;">
+              <rect x="925" y="28" width="237" height="80" rx="12" fill="var(--elevated)" stroke="var(--cyan)" stroke-width="1.8"/>
+              <text x="941" y="55" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--ink)">GraphRAG &amp; Vector AI</text>
+              <text x="941" y="75" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--cyan)">Milvus · Pinecone · Qdrant</text>
+              <text x="941" y="93" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-mute)">LangChain · LlamaIndex · Features</text>
+            </g>
+
+            <g class="svg-node" data-title="Palantir Foundry Ontologies & Knowledge Graphs" data-spec='ontology: Enterprise_Clinical_Customer_Graph&#10;platform: Palantir Foundry + Data Mesh&#10;products: Domain-Oriented Governed Data Products' style="cursor:pointer;">
+              <rect x="925" y="142" width="237" height="80" rx="12" fill="var(--elevated)" stroke="var(--emerald)" stroke-width="1.8"/>
+              <text x="941" y="169" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--ink)">Palantir Foundry &amp; Graphs</text>
+              <text x="941" y="189" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--emerald)">Ontologies · Knowledge Graphs</text>
+              <text x="941" y="207" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-mute)">Data Mesh Domain Products</text>
+            </g>
+
+            <g class="svg-node" data-title="dbt Semantic Layer, Cube.js & Power BI Analytics" data-spec='semantic_layer: [dbt Semantic Layer, Cube.js]&#10;bi_serving: [Power BI, Dimensional Marts]&#10;orchestration: [Airflow, Dagster, Prefect, ADF]' style="cursor:pointer;">
+              <rect x="925" y="256" width="237" height="80" rx="12" fill="var(--elevated)" stroke="var(--amber)" stroke-width="1.8"/>
+              <text x="941" y="283" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--ink)">Semantic Layer &amp; BI</text>
+              <text x="941" y="303" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--amber)">dbt Semantic Layer · Cube.js</text>
+              <text x="941" y="321" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-mute)">Power BI · Analytical Marts</text>
+            </g>
+
+            <rect x="18" y="350" width="1144" height="30" rx="8" fill="var(--elevated)" stroke="var(--wire)"/>
+            <text x="34" y="369" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink-soft)">
+              GOVERNANCE &amp; LANGUAGES:  YAML / Protobuf Contracts · OpenLineage · Atlan · Collibra · Great Expectations · Python / PySpark / SQL / Scala / Rust
+            </text>
+          </svg>
+        </div>
+
+        <!-- Node Inspector & Real-Time Streaming Event Feed -->
+        <div class="fabric-bottom-grid">
+          <div class="sub-box">
+            <div id="inspectorTitle" class="font-mono" style="font-size:0.72rem;font-weight:700;color:var(--cyan);">
+              NODE INSPECTOR // CLICK ANY DIAGRAM NODE ABOVE
+            </div>
+            <pre id="inspectorCode" class="code-pane" style="color:var(--emerald);">cluster: Azure-Databricks-Prod-USW2
+storage: [Delta Lake, Microsoft Fabric OneLake, Apache Iceberg]
+contracts: YAML + Protobuf Schema Enforcement ACTIVE</pre>
+          </div>
+
+          <div class="sub-box">
+            <div class="font-mono" style="font-size:0.72rem;font-weight:700;color:var(--emerald);">
+              LIVE STREAMING PAYLOAD FEED (KAFKA → DELTA → GRAPHRAG)
+            </div>
+            <div id="liveFeed" class="log-feed"></div>
+          </div>
+        </div>
+
+        <!-- Interactive Runtime Query & Contract Execution Console -->
+        <div class="console-sec">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+            <div>
+              <span class="font-mono" style="font-size:0.7rem;color:var(--amber);font-weight:700;">INTERACTIVE RUNTIME EXECUTION CONSOLE</span>
+              <h3 class="font-display" style="font-size:1.15rem;font-weight:700;">Live Query, Clinical FHIR R4 Matching &amp; YAML Contract Validator</h3>
+            </div>
+            <div class="ctrl-group">
+              <button type="button" class="ctrl-btn active-cyan preset-btn" data-preset="graphrag">GraphRAG Hybrid Query</button>
+              <button type="button" class="ctrl-btn preset-btn" data-preset="fhir">FHIR R4 Patient Match</button>
+              <button type="button" class="ctrl-btn preset-btn" data-preset="yaml">YAML Contract Validation</button>
+            </div>
+          </div>
+
+          <div class="console-grid">
+            <div class="sub-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span id="qInLabel" class="font-mono" style="font-size:0.68rem;color:var(--ink-mute);">INPUT // HYBRID VECTOR + FOUNDRY ONTOLOGY</span>
+                <button type="button" id="btnRunQuery" class="btn-primary" style="padding:0.4rem 0.85rem;font-size:0.72rem;">▶ Execute Query</button>
+              </div>
+              <pre id="qInCode" class="code-pane"></pre>
+            </div>
+
+            <div class="sub-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="font-mono" style="font-size:0.68rem;color:var(--ink-mute);">EXECUTION TRACE &amp; VERIFIED OUTPUT</span>
+                <span id="qLatBadge" class="font-mono" style="font-size:0.68rem;color:var(--emerald);font-weight:700;">28.4 ms // 0 ERRORS</span>
+              </div>
+              <pre id="qOutCode" class="code-pane" style="color:var(--emerald);"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DIAGRAM #2: INTERACTIVE 4-PROJECT EXECUTION SIMULATOR -->
+    <section id="project-lab" class="block">
+      <div class="block-head">
+        <div>
+          <span class="block-tag">01 // Interactive Architecture Lab</span>
+          <h2 class="block-title">Selected Technical Projects &amp; Pipeline Simulator</h2>
+        </div>
+      </div>
+
+      <div class="sim-grid">
+        <div class="proj-tabs" id="projTabs">
+          <button type="button" class="proj-tab active" data-idx="0">
+            <div class="font-mono" style="font-size:0.68rem;color:var(--cyan);">PROJECT 01 // LAKEHOUSE &amp; MESH</div>
+            <div class="font-display" style="font-weight:700;font-size:1.05rem;margin:0.2rem 0;">Enterprise Lakehouse, Streaming &amp; Data Mesh</div>
+            <div class="font-mono" style="font-size:0.7rem;color:var(--ink-mute);">Azure Databricks · Fabric OneLake · Iceberg · Flink</div>
+          </button>
+          <button type="button" class="proj-tab" data-idx="1">
+            <div class="font-mono" style="font-size:0.68rem;color:var(--cyan);">PROJECT 02 // AI &amp; RETRIEVAL</div>
+            <div class="font-display" style="font-weight:700;font-size:1.05rem;margin:0.2rem 0;">Vector Search, RAG &amp; Graph-Based Retrieval</div>
+            <div class="font-mono" style="font-size:0.7rem;color:var(--ink-mute);">Milvus · Pinecone · Qdrant · GraphRAG · LlamaIndex</div>
+          </button>
+          <button type="button" class="proj-tab" data-idx="2">
+            <div class="font-mono" style="font-size:0.68rem;color:var(--cyan);">PROJECT 03 // CONTRACTS &amp; SEMANTIC</div>
+            <div class="font-display" style="font-weight:700;font-size:1.05rem;margin:0.2rem 0;">Data Governance, Contracts &amp; Semantic Analytics</div>
+            <div class="font-mono" style="font-size:0.7rem;color:var(--ink-mute);">YAML · Protobuf · OpenLineage · Atlan · Cube.js</div>
+          </button>
+          <button type="button" class="proj-tab" data-idx="3">
+            <div class="font-mono" style="font-size:0.68rem;color:var(--cyan);">PROJECT 04 // CLINICAL INTEROP</div>
+            <div class="font-display" style="font-weight:700;font-size:1.05rem;margin:0.2rem 0;">Healthcare Data Engineering &amp; Interoperability</div>
+            <div class="font-mono" style="font-size:0.7rem;color:var(--ink-mute);">FHIR R4 · HL7 v2.x · C-CDA · FastAPI · SNOMED CT</div>
+          </button>
+        </div>
+
+        <div class="panel" style="padding:1.65rem;" id="simDisplay"></div>
+      </div>
+    </section>
+
+    <!-- 5. PROFESSIONAL EXPERIENCE -->
+    <section id="experience" class="block">
+      <div class="block-head">
+        <div>
+          <span class="block-tag">02 // Career Chronicle</span>
+          <h2 class="block-title">Professional Experience</h2>
+        </div>
+      </div>
+
+      <div class="exp-stack">
+        <article class="panel exp-card">
+          <div class="exp-header">
+            <div>
+              <h3 class="font-display" style="font-size:1.45rem;font-weight:700;">Data Solutions Architect</h3>
+              <div class="font-mono" style="font-size:0.85rem;color:var(--cyan);font-weight:700;">RS21</div>
+            </div>
+            <span class="contact-pill">Sep 2023 – Present</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Architect enterprise batch and near-real-time data pipelines using <strong>Azure Databricks</strong>, PySpark, Spark SQL, Python, and SQL, applying distributed processing and performance optimization.</li>
+            <li>Design lakehouse architecture with <strong>Delta Lake</strong>, <strong>Unity Catalog</strong>, Delta Sharing, <strong>Microsoft Fabric</strong>, OneLake, and evaluate <strong>Apache Iceberg</strong> for open-table storage and governed data access.</li>
+            <li>Develop data integration, CDC, replication, and orchestration patterns using Qlik Replicate, Fivetran, Talend, Apache NiFi, Airflow, Dagster, Prefect, and Databricks Workflows.</li>
+            <li>Assess streaming and event-driven processing with <strong>Kafka</strong>, <strong>Confluent Cloud</strong>, and <strong>Apache Flink</strong> for scalable data movement and processing requirements.</li>
+            <li>Build reusable data transformations and analytical models with <strong>dbt Core</strong>, <strong>dbt Cloud</strong>, SQL, <strong>dbt Semantic Layer</strong>, and <strong>Cube.js</strong>, supporting data products and Data Mesh architecture.</li>
+            <li>Evaluate AI/ML data workflows involving feature engineering, feature stores, embeddings, vector search, and RAG using <strong>Milvus</strong>, <strong>Pinecone</strong>, <strong>Qdrant</strong>, LangChain, LlamaIndex, and <strong>GraphRAG</strong>.</li>
+            <li>Strengthen data governance with <strong>YAML/Protobuf data contracts</strong>, OpenLineage, Atlan, Collibra, Great Expectations, metadata, lineage, validation, profiling, and reconciliation.</li>
+            <li>Develop semantic models, ontologies, knowledge graphs, and enterprise data workflows involving <strong>Salesforce</strong>, <strong>Salesforce Data 360</strong>, and <strong>Palantir Foundry</strong>; apply Python, R, Scala, Rust, and SQL query optimization with Git, CI/CD, and DataOps.</li>
+          </ul>
+        </article>
+
+        <article class="panel exp-card amber-border">
+          <div class="exp-header">
+            <div>
+              <h3 class="font-display" style="font-size:1.45rem;font-weight:700;">Senior Data Engineer</h3>
+              <div class="font-mono" style="font-size:0.85rem;color:var(--amber);font-weight:700;">Gifthealth</div>
+            </div>
+            <span class="contact-pill">Jan 2020 – Aug 2023</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Built and maintained healthcare data pipelines using Python, PySpark, Apache Spark, and SQL to ingest, transform, and prepare data for operational and analytical workloads.</li>
+            <li>Created Python services and API-based integration workflows, including <strong>FastAPI</strong>, to support reliable data exchange between clinical and operational systems.</li>
+            <li>Worked with healthcare interoperability standards including <strong>FHIR R4</strong>, <strong>HL7 v2.x</strong>, <strong>C-CDA</strong>, <strong>US Core</strong>, and <strong>USCDI</strong> to structure and normalize clinical information across source systems.</li>
+            <li>Supported EHR/EMR data integration, <strong>patient matching</strong>, clinical data normalization, and validation, applying terminology standards such as <strong>SNOMED CT</strong>, <strong>LOINC</strong>, and <strong>RxNorm</strong>.</li>
+            <li>Performed source-to-target mapping, migration validation, reconciliation, and SQL optimization across cross-functional analytics and engineering teams.</li>
+          </ul>
+        </article>
+
+        <article class="panel exp-card emerald-border">
+          <div class="exp-header">
+            <div>
+              <h3 class="font-display" style="font-size:1.45rem;font-weight:700;">Data Engineer</h3>
+              <div class="font-mono" style="font-size:0.85rem;color:var(--emerald);font-weight:700;">3Cloud</div>
+            </div>
+            <span class="contact-pill">May 2016 – Dec 2019</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Developed SQL-based ETL processes, stored procedures, and Python automation to extract, transform, validate, and load structured datasets and data marts.</li>
+            <li>Applied dimensional modeling concepts, data profiling, cleansing, and reconciliation to identify inconsistent records and improve dataset quality.</li>
+            <li>Supported data migrations through source-to-target mapping, discrepancy analysis, and SQL query performance tuning for business and technical stakeholders.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. CERTIFICATIONS & EDUCATION -->
+    <section id="credentials" class="block">
+      <div class="block-head">
+        <div>
+          <span class="block-tag">03 // Verified Cloud &amp; Academic Credentials</span>
+          <h2 class="block-title">Certifications &amp; Education</h2>
+        </div>
+      </div>
+
+      <div class="cred-grid">
+        <div class="panel cred-card">
+          <div class="font-mono" style="font-size:0.7rem;color:var(--cyan);">DATABRICKS</div>
+          <div style="font-weight:700;margin-top:0.3rem;">Databricks Certified Data Engineer Professional</div>
+        </div>
+        <div class="panel cred-card">
+          <div class="font-mono" style="font-size:0.7rem;color:var(--amber);">AMAZON WEB SERVICES</div>
+          <div style="font-weight:700;margin-top:0.3rem;">AWS Certified Solutions Architect Professional (SAP-C02)</div>
+        </div>
+        <div class="panel cred-card">
+          <div class="font-mono" style="font-size:0.7rem;color:var(--cyan);">MICROSOFT AZURE</div>
+          <div style="font-weight:700;margin-top:0.3rem;">Microsoft Certified: Azure Solutions Architect Expert (AZ-305)</div>
+        </div>
+        <div class="panel cred-card">
+          <div class="font-mono" style="font-size:0.7rem;color:var(--emerald);">GOOGLE CLOUD</div>
+          <div style="font-weight:700;margin-top:0.3rem;">Google Cloud Professional Data Engineer</div>
+        </div>
+        <div class="panel cred-card">
+          <div class="font-mono" style="font-size:0.7rem;color:var(--cyan);">MICROSOFT AZURE</div>
+          <div style="font-weight:700;margin-top:0.3rem;">Microsoft Certified: Azure Data Engineer Associate</div>
+        </div>
+        <div class="panel cred-card" style="border-color:var(--amber);">
+          <div class="font-mono" style="font-size:0.7rem;color:var(--amber);">EDUCATION · FEB 2012 – APR 2016</div>
+          <div style="font-weight:700;margin-top:0.3rem;">Bachelor of Science in Computer Science</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SEARCHABLE 17-DOMAIN TECHNICAL SKILLS MATRIX -->
+    <section id="skills" class="block">
+      <div class="block-head">
+        <div>
+          <span class="block-tag">04 // Complete Capability Matrix</span>
+          <h2 class="block-title">Technical Skills &amp; Ecosystem</h2>
+        </div>
+        <input type="search" id="skillSearch" class="search-input" placeholder="Search 17 domains (e.g., FHIR, GraphRAG, Fabric)..." />
+      </div>
+
+      <div class="skills-grid" id="skillsGrid"></div>
+    </section>
+
+    <!-- 8. CLEAN DIRECT CONTACT BAR -->
+    <section id="contact" class="panel footer-contact">
+      <div>
+        <span class="block-tag">05 // Direct Architectural Contact</span>
+        <h3 class="font-display" style="font-size:1.55rem;font-weight:700;">Shawn Salem · San Francisco, CA 94102</h3>
+        <p class="font-mono" style="font-size:0.78rem;color:var(--ink-soft);margin-top:0.25rem;">
+          shawnsalem.it01@gmail.com  ·  +1 (475) 285-9656
+        </p>
+      </div>
+      <div class="action-btns">
+        <button type="button" class="btn-primary" id="copyEmailBtn">Copy Email</button>
+        <button type="button" class="btn-secondary" id="copyPhoneBtn">Copy Phone</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container">
+      SHAWN SALEM · SENIOR DATA ENGINEER &amp; DATA SOLUTIONS ARCHITECT · DATABRICKS · FABRIC · SNOWFLAKE · FHIR R4 · GRAPHRAG
+    </div>
+  </footer>
+
+  <div id="toastBanner" class="toast-banner"></div>
+
+  <script>
+    (function () {
+      // Safe Storage & Clipboard Helpers (prevents SecurityError in sandboxed iframes)
+      function safeGetStorage(key) {
+        try { return window.localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function safeSetStorage(key, val) {
+        try { window.localStorage.setItem(key, val); } catch (e) {}
+      }
+      function showToast(msg) {
+        var el = document.getElementById('toastBanner');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(function () { el.classList.remove('show'); }, 2200);
+      }
+      function safeCopy(text, label) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(label);
+        } catch (e) {
+          showToast(text);
+        }
+      }
+
+      // 1. Theme Switcher (Dark Void <-> Daylight Lab)
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('themeToggleBtn');
+      var initialTheme = safeGetStorage('shawn_salem_theme') || 'void';
+      applyTheme(initialTheme);
+
+      function applyTheme(t) {
+        root.setAttribute('data-theme', t);
+        safeSetStorage('shawn_salem_theme', t);
+        if (themeBtn) {
+          themeBtn.textContent = t === 'void' ? 'Daylight Lab Mode' : 'Dark Void Mode';
+        }
+      }
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'void' ? 'daylight' : 'void';
+          applyTheme(next);
+        });
+      }
+
+      // 2. Live Telemetry Waveform & Stream Engine
+      var streamState = 'normal'; // 'normal' | 'burst' | 'fault' | 'paused'
+      var sparkPoints = [41, 43, 42, 44, 42, 45, 43, 44, 42, 43, 44, 43, 42, 44, 43, 45, 43, 42, 44, 43];
+      var canvas = document.getElementById('sparklineCanvas');
+      var ctx = canvas ? canvas.getContext('2d') : null;
+
+      function drawSparkline() {
+        if (!ctx || !canvas) return;
+        var w = canvas.width;
+        var h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        var strokeColor = streamState === 'fault' ? '#FF5E1A' : (streamState === 'burst' ? '#00F0FF' : '#10B981');
+        var maxVal = streamState === 'burst' ? 210 : 60;
+
+        ctx.beginPath();
+        for (var i = 0; i < sparkPoints.length; i++) {
+          var x = (i / (sparkPoints.length - 1)) * w;
+          var norm = Math.min(1, sparkPoints[i] / maxVal);
+          var y = h - 8 - norm * (h - 16);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+      }
+      drawSparkline();
+
+      var feedSamples = [
+        '[FHIR_R4_INGRESS] Bundle/Patient normalized via US Core & SNOMED CT -> silver.clinical_events (18ms)',
+        '[KAFKA_CDC] Confluent Cloud topic sf.data360.profiles -> Delta Lake Bronze (43,190 evt/s)',
+        '[YAML_CONTRACT] Schema assertion passed (14/14 checks) -> OpenLineage synced to Atlan & Collibra',
+        '[GRAPHRAG_INDEX] Embeddings committed to Milvus & Qdrant -> Palantir Foundry ontology updated',
+        '[DBT_SEMANTIC] Cube.js & dbt Semantic Layer metrics refreshed -> Power BI DirectLake ready'
+      ];
+      var feedIdx = 0;
+      var liveFeedEl = document.getElementById('liveFeed');
+
+      function pushFeedLine(customHtml) {
+        if (!liveFeedEl) return;
+        var row = document.createElement('div');
+        var ts = new Date().toISOString().split('T')[1].slice(0, 8);
+        row.innerHTML = customHtml || ('<span style="color:var(--cyan);">[' + ts + ']</span> ' + feedSamples[feedIdx % feedSamples.length]);
+        feedIdx++;
+        liveFeedEl.prepend(row);
+        while (liveFeedEl.children.length > 14) {
+          liveFeedEl.removeChild(liveFeedEl.lastChild);
+        }
+      }
+      for (var k = 0; k < 5; k++) pushFeedLine();
+
+      function setStreamMode(mode) {
+        streamState = mode;
+        var btnNominal = document.getElementById('btnNominal');
+        var btnBurst = document.getElementById('btnBurst');
+        var btnPause = document.getElementById('btnPause');
+        var badgeMode = document.getElementById('badgeMode');
+        var valWorkers = document.getElementById('valWorkers');
+        var svgWorkerStatus = document.getElementById('svgWorkerStatus');
+        var valContract = document.getElementById('valContract');
+        var contractGateText = document.getElementById('contractGateText');
+        var contractGateRect = document.getElementById('contractGateRect');
+        var tickLabel = document.getElementById('tickLabel');
+
+        btnNominal.className = 'ctrl-btn';
+        btnBurst.className = 'ctrl-btn';
+        btnPause.textContent = '⏸ Pause Stream';
+        if (tickLabel) tickLabel.textContent = '● 800ms TICK';
+
+        var wires = document.querySelectorAll('.fabric-wire');
+        wires.forEach(function (w) {
+          w.style.animationPlayState = 'running';
+          w.classList.remove('wire-normal', 'wire-burst', 'wire-fault');
+        });
+
+        if (mode === 'burst') {
+          btnBurst.classList.add('active-amber');
+          badgeMode.textContent = 'BURST SCALE';
+          badgeMode.style.color = 'var(--amber)';
+          valWorkers.textContent = 'DBX Cluster: 32 Workers';
+          if (svgWorkerStatus) svgWorkerStatus.textContent = 'AUTOSCALE: 32 WORKERS SURGE';
+          wires.forEach(function (w) { w.classList.add('wire-burst'); });
+          pushFeedLine('<span style="color:var(--amber);font-weight:700;">[AUTOSCALE]</span> Traffic surge (185k evt/s) -> Azure Databricks scaled 8 → 32 workers');
+          showToast('Traffic Burst Active: 185k evt/s (32 Workers)');
+        } else if (mode === 'fault') {
+          badgeMode.textContent = 'CONTRACT GUARD';
+          badgeMode.style.color = 'var(--amber)';
+          valContract.textContent = 'QUARANTINE: 1 Bad Record';
+          valContract.style.color = 'var(--amber)';
+          if (contractGateText) {
+            contractGateText.textContent = 'GATE: QUARANTINED DRIFT';
+            contractGateText.setAttribute('fill', 'var(--amber)');
+          }
+          if (contractGateRect) contractGateRect.setAttribute('stroke', '#FF5E1A');
+          wires.forEach(function (w) { w.classList.add('wire-fault'); });
+          pushFeedLine('<span style="color:var(--amber);font-weight:700;">[SCHEMA_GUARD]</span> Breaking Protobuf field quarantined; OpenLineage alert dispatched');
+          showToast('Schema Drift Quarantined — Auto-Healing in 3.2s');
+          setTimeout(function () {
+            if (streamState === 'fault') {
+              setStreamMode('normal');
+              pushFeedLine('<span style="color:var(--emerald);font-weight:700;">[AUTO_HEALED]</span> Contract schema reconciled; pipeline returned to Nominal Flow');
+            }
+          }, 3200);
+        } else {
+          btnNominal.classList.add('active-cyan');
+          badgeMode.textContent = 'NOMINAL';
+          badgeMode.style.color = 'var(--emerald)';
+          valWorkers.textContent = 'DBX Cluster: 8 Workers';
+          if (svgWorkerStatus) svgWorkerStatus.textContent = 'AUTOSCALE: 8 WORKERS ACTIVE';
+          valContract.textContent = 'YAML Contracts: 100% PASS';
+          valContract.style.color = 'var(--emerald)';
+          if (contractGateText) {
+            contractGateText.textContent = 'GATE: 0 DRIFT VIOLATIONS';
+            contractGateText.setAttribute('fill', 'var(--emerald)');
+          }
+          wires.forEach(function (w) { w.classList.add('wire-normal'); });
+        }
+      }
+
+      document.getElementById('btnNominal').addEventListener('click', function () { setStreamMode('normal'); });
+      document.getElementById('btnBurst').addEventListener('click', function () { setStreamMode('burst'); });
+      document.getElementById('btnFault').addEventListener('click', function () { setStreamMode('fault'); });
+      document.getElementById('btnPause').addEventListener('click', function () {
+        var btnPause = document.getElementById('btnPause');
+        var tickLabel = document.getElementById('tickLabel');
+        var badgeMode = document.getElementById('badgeMode');
+        if (streamState === 'paused') {
+          setStreamMode('normal');
+          showToast('Live Stream Resumed');
+        } else {
+          streamState = 'paused';
+          btnPause.textContent = '▶ Resume Stream';
+          if (tickLabel) tickLabel.textContent = '⏸ STREAM PAUSED';
+          badgeMode.textContent = 'PAUSED';
+          badgeMode.style.color = 'var(--ink-mute)';
+          document.querySelectorAll('.fabric-wire').forEach(function (w) { w.style.animationPlayState = 'paused'; });
+          showToast('Live Stream Paused');
+        }
+      });
+
+      setInterval(function () {
+        if (streamState === 'paused') return;
+        var evt, lat, lag, qps;
+        if (streamState === 'burst') {
+          evt = Math.floor(179000 + Math.random() * 12000);
+          lat = Math.floor(42 + Math.random() * 10);
+          lag = '0.07%';
+          qps = Math.floor(6100 + Math.random() * 800);
+        } else if (streamState === 'fault') {
+          evt = Math.floor(21000 + Math.random() * 3500);
+          lat = Math.floor(78 + Math.random() * 16);
+          lag = 'ISOLATED';
+          qps = Math.floor(920 + Math.random() * 180);
+        } else {
+          evt = Math.floor(42100 + Math.random() * 2400);
+          lat = Math.floor(33 + Math.random() * 7);
+          lag = '0.02%';
+          qps = Math.floor(1950 + Math.random() * 220);
+        }
+        sparkPoints.push(evt / 1000);
+        sparkPoints.shift();
+        drawSparkline();
+
+        document.getElementById('valThroughput').textContent = evt.toLocaleString() + ' evt/s';
+        document.getElementById('valLatency').textContent = lat + ' ms';
+        document.getElementById('valLag').textContent = lag;
+        document.getElementById('valQps').textContent = qps.toLocaleString() + ' req/s';
+        pushFeedLine();
+      }, 850);
+
+      // Clickable SVG Nodes -> Inspector
+      document.querySelectorAll('.svg-node').forEach(function (node) {
+        node.addEventListener('click', function () {
+          document.getElementById('inspectorTitle').textContent = 'NODE SPEC // ' + node.getAttribute('data-title').toUpperCase();
+          document.getElementById('inspectorCode').textContent = node.getAttribute('data-spec');
+        });
+      });
+
+      // Interactive Runtime Query Console
+      var presets = {
+        graphrag: {
+          label: 'INPUT // HYBRID VECTOR + FOUNDRY ONTOLOGY',
+          input: '{\n  "pipeline": "GraphRAG_Clinical_Ontology_v4",\n  "query": "Correlate USCDI patient cohort HbA1c > 7.5 with RxNorm metformin adherence",\n  "vector_index": ["Milvus", "Qdrant"],\n  "ontology_hops": 3\n}',
+          output: '{\n  "status": "VERIFIED_RETRIEVAL",\n  "matched_entities": 1482,\n  "recall_at_10": "98.4%",\n  "unity_catalog_policy": "PHI_MASKED_ANALYST_ROLE",\n  "citations": ["gold.clinical_observations", "foundry.patient_care_graph"]\n}'
+        },
+        fhir: {
+          label: 'INPUT // FHIR R4 & HL7 V2.X MPI PATIENT MATCH',
+          input: '{\n  "resourceType": "Bundle",\n  "standards": ["FHIR R4", "HL7 v2.x ADT^A01", "C-CDA"],\n  "terminology": ["SNOMED CT", "LOINC", "RxNorm"]\n}',
+          output: '{\n  "mpi_resolution": "MASTER_PATIENT_ID_904821",\n  "confidence_score": 0.996,\n  "uscdi_v3_compliance": "PASS",\n  "delta_lake_target": "silver.fhir_normalized_clinical_events"\n}'
+        },
+        yaml: {
+          label: 'INPUT // YAML & PROTOBUF DATA CONTRACT GATE',
+          input: 'apiVersion: datacontract.com/v1\nkind: DataContract\nid: salesforce_data360_customer_mesh\nschema: Protobuf v4.2\nsla:\n  freshness: "< 2m"',
+          output: '{\n  "contract_check": "PASSED (14/14 assertions)",\n  "openlineage_run_id": "ol-9942-af81-databricks",\n  "catalog_sync": ["Atlan", "Collibra", "Unity Catalog"],\n  "dbt_semantic_layer": "METRICS_PUBLISHED"\n}'
+        }
+      };
+      var activePreset = 'graphrag';
+
+      function loadPreset(key) {
+        activePreset = key;
+        document.querySelectorAll('.preset-btn').forEach(function (b) {
+          b.className = b.getAttribute('data-preset') === key ? 'ctrl-btn active-cyan preset-btn' : 'ctrl-btn preset-btn';
+        });
+        document.getElementById('qInLabel').textContent = presets[key].label;
+        document.getElementById('qInCode').textContent = presets[key].input;
+        document.getElementById('qOutCode').textContent = presets[key].output;
+      }
+      loadPreset('graphrag');
+
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          loadPreset(btn.getAttribute('data-preset'));
+        });
+      });
+
+      document.getElementById('btnRunQuery').addEventListener('click', function () {
+        var out = document.getElementById('qOutCode');
+        var badge = document.getElementById('qLatBadge');
+        out.textContent = '// Executing distributed query plan across Azure Databricks & Unity Catalog...';
+        badge.textContent = 'RUNNING...';
+        setTimeout(function () {
+          var ms = (19 + Math.random() * 14).toFixed(1);
+          badge.textContent = ms + ' ms // 0 ERRORS';
+          out.textContent = presets[activePreset].output;
+          pushFeedLine('<span style="color:var(--cyan);font-weight:700;">[QUERY_EXEC]</span> Preset "' + activePreset + '" completed in ' + ms + 'ms');
+          showToast('Query executed in ' + ms + 'ms');
+        }, 300);
+      });
+
+      // 3. Diagram #2: 4-Project Execution Simulator
+      var projects = [
+        {
+          tag: 'PROJECT 01 // DISTRIBUTED LAKEHOUSE & DATA MESH',
+          title: 'Enterprise Lakehouse, Streaming & Data Mesh',
+          desc: 'Structured lakehouse processing layers for ingestion, transformation, validation, and curated analytical storage using scalable distributed processing across Azure Databricks, Microsoft Fabric OneLake, Delta Lake, and Apache Iceberg.',
+          steps: [
+            { k: '01 · STREAM INGEST', t: 'Confluent Cloud & Flink', s: 'Event-driven CDC & streaming ingestion' },
+            { k: '02 · OPEN STORAGE', t: 'Delta Lake & Iceberg', s: 'Medallion layers on Fabric OneLake' },
+            { k: '03 · MESH GOVERNANCE', t: 'Unity Catalog & Sharing', s: 'Domain-owned governed Data Products' },
+            { k: '04 · CONSUMPTION', t: 'Analytical Serving', s: 'Reusable high-throughput datasets' }
+          ]
+        },
+        {
+          tag: 'PROJECT 02 // AI RETRIEVAL & KNOWLEDGE GRAPHS',
+          title: 'Vector Search, RAG & Graph-Based Retrieval',
+          desc: 'Structured retrieval-oriented data workflows around document preparation, embeddings, vector indexing, and hybrid graph-based semantic retrieval for enterprise RAG applications.',
+          steps: [
+            { k: '01 · CHUNK & EMBED', t: 'Python & Embeddings', s: 'Structured & unstructured prep' },
+            { k: '02 · VECTOR INDEX', t: 'Milvus · Pinecone · Qdrant', s: 'Low-latency dense vector search' },
+            { k: '03 · GRAPH CONTEXT', t: 'GraphRAG & Ontologies', s: 'Multi-hop entity relationship traversal' },
+            { k: '04 · TRACEABLE RAG', t: 'LangChain & LlamaIndex', s: 'Metadata-grounded AI responses' }
+          ]
+        },
+        {
+          tag: 'PROJECT 03 // DATA CONTRACTS & SEMANTIC ANALYTICS',
+          title: 'Data Governance, Contracts & Semantic Analytics',
+          desc: 'Defined schema-enforced YAML and Protobuf data contracts connected with OpenLineage, Atlan, Collibra, and reusable dbt Semantic Layer / Cube.js metric definitions.',
+          steps: [
+            { k: '01 · SCHEMA GATE', t: 'YAML & Protobuf Contracts', s: 'Breaking-change prevention at edge' },
+            { k: '02 · QUALITY CHECK', t: 'Great Expectations & R', s: 'Statistical profiling & reconciliation' },
+            { k: '03 · LINEAGE SYNC', t: 'OpenLineage · Atlan · Collibra', s: 'Automated column-level traceability' },
+            { k: '04 · METRIC LAYER', t: 'dbt Semantic & Cube.js', s: 'Consistent Power BI & SQL metrics' }
+          ]
+        },
+        {
+          tag: 'PROJECT 04 // HEALTHCARE INTEROPERABILITY ENGINE',
+          title: 'Healthcare Data Engineering & Interoperability',
+          desc: 'Engineered clinical ingestion and transformation workflows normalizing EHR/EMR records across FHIR R4, HL7 v2.x, C-CDA, US Core, USCDI, and clinical vocabularies.',
+          steps: [
+            { k: '01 · CLINICAL API', t: 'FastAPI & EHR Ingress', s: 'FHIR R4, HL7 v2.x & C-CDA capture' },
+            { k: '02 · TERMINOLOGY', t: 'SNOMED CT · LOINC · RxNorm', s: 'Standardized clinical code mapping' },
+            { k: '03 · ENTITY LINK', t: 'Patient Matching & Recon', s: 'US Core / USCDI deduplication' },
+            { k: '04 · CURATED CARE', t: 'PySpark & SQL Marts', s: 'Validated longitudinal clinical store' }
+          ]
+        }
+      ];
+
+      var curProjIdx = 0;
+      var simInterval = null;
+
+      function renderSim(idx, activeStep, logMsg) {
+        var p = projects[idx];
+        var html = '' +
+          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.85rem;">' +
+            '<div>' +
+              '<div class="font-mono" style="font-size:0.7rem;color:var(--cyan);">' + p.tag + '</div>' +
+              '<h3 class="font-display" style="font-size:1.35rem;font-weight:700;margin-top:0.2rem;">' + p.title + '</h3>' +
+            '</div>' +
+            '<button type="button" id="runSimBtn" class="btn-primary">▶ Simulate Live Execution</button>' +
+          '</div>' +
+          '<p style="color:var(--ink-soft);font-size:0.92rem;">' + p.desc + '</p>' +
+          '<div class="stages-row">' +
+            p.steps.map(function (st, i) {
+              return '<div class="stage-node ' + (i === activeStep ? 'active-step' : '') + '">' +
+                '<div class="font-mono" style="font-size:0.66rem;color:var(--amber);font-weight:700;">' + st.k + '</div>' +
+                '<div style="font-weight:700;font-size:0.92rem;margin:0.25rem 0;">' + st.t + '</div>' +
+                '<div class="font-mono" style="font-size:0.7rem;color:var(--ink-mute);">' + st.s + '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+          '<div class="code-pane" style="color:var(--emerald);margin-top:0;">' +
+            (logMsg || '[READY] Click "Simulate Live Execution" to trace packet flow across all 4 stages.') +
+          '</div>';
+
+        var stageEl = document.getElementById('simDisplay');
+        stageEl.innerHTML = html;
+        document.getElementById('runSimBtn').addEventListener('click', startSim);
+      }
+
+      function startSim() {
+        if (simInterval) clearInterval(simInterval);
+        var step = 0;
+        var p = projects[curProjIdx];
+        renderSim(curProjIdx, step, '[STEP 1/4 EXECUTING] ' + p.steps[0].t + ' — ' + p.steps[0].s);
+        simInterval = setInterval(function () {
+          step++;
+          if (step < p.steps.length) {
+            renderSim(curProjIdx, step, '[STEP ' + (step + 1) + '/4 EXECUTING] ' + p.steps[step].t + ' — ' + p.steps[step].s);
+          } else {
+            clearInterval(simInterval);
+            renderSim(curProjIdx, -1, '[PIPELINE COMPLETE ✓] All 4 stages executed with 0 contract or SLA violations.');
+          }
+        }, 620);
+      }
+
+      document.querySelectorAll('#projTabs .proj-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          if (simInterval) clearInterval(simInterval);
+          document.querySelectorAll('#projTabs .proj-tab').forEach(function (t) { t.classList.remove('active'); });
+          tab.classList.add('active');
+          curProjIdx = Number(tab.getAttribute('data-idx'));
+          renderSim(curProjIdx, -1, null);
+        });
+      });
+      renderSim(0, -1, null);
+
+      // 4. Complete 17-Domain Technical Skills Matrix
+      var domains = [
+        { title: 'Programming & Query Languages', items: ['Python', 'R', 'SQL', 'PySpark', 'Apache Spark', 'Spark SQL', 'Scala', 'Rust'] },
+        { title: 'SQL & Query Techniques', items: ['Analytical Queries', 'Joins', 'Aggregations', 'Window Functions', 'CTEs', 'Subqueries', 'DDL', 'DML', 'Query Optimization', 'Spark SQL'] },
+        { title: 'Data Engineering & ETL/ELT', items: ['ETL', 'ELT', 'Data Pipelines', 'Data Ingestion', 'Data Transformation', 'Data Integration', 'Data Migration', 'Source-to-Target Mapping', 'Batch Processing', 'Near-Real-Time Processing', 'Distributed Computing', 'High-Throughput Processing'] },
+        { title: 'Data Integration, CDC & Replication', items: ['Qlik Replicate', 'Talend', 'Apache NiFi', 'Fivetran', 'Matillion', 'Microsoft SSIS', 'Change Data Capture (CDC)', 'Data Replication', 'API Integration'] },
+        { title: 'Data Transformation & Analytics Eng', items: ['dbt Core', 'dbt Cloud', 'SQL Modeling', 'Data Testing', 'Reusable Data Models', 'Data Marts', 'Analytical Datasets', 'dbt Semantic Layer'] },
+        { title: 'Orchestration & Workflow Mgmt', items: ['Apache Airflow', 'Dagster', 'Prefect', 'Azure Data Factory', 'Databricks Workflows', 'Workflow Orchestration'] },
+        { title: 'Big Data, Streaming & Table Formats', items: ['Apache Spark', 'PySpark', 'Apache Kafka', 'Apache Flink', 'Confluent Cloud', 'Apache Iceberg', 'Streaming Pipelines'] },
+        { title: 'Databricks & Lakehouse', items: ['Azure Databricks', 'Delta Lake', 'Unity Catalog', 'Delta Sharing', 'Databricks Workflows', 'Lakehouse Architecture', 'Medallion Architecture'] },
+        { title: 'Microsoft Azure & Fabric', items: ['Microsoft Azure', 'ADLS Gen2', 'Azure Data Factory', 'Azure Synapse Analytics', 'Microsoft Fabric', 'OneLake'] },
+        { title: 'Cloud Data Technologies', items: ['Snowflake', 'Amazon S3', 'AWS Glue', 'Amazon Redshift', 'BigQuery', 'Google Cloud Storage'] },
+        { title: 'Data Architecture, Mesh & Modeling', items: ['Data Platform Architecture', 'Data Mesh', 'Data Products', 'Dimensional Modeling', 'Semantic Layers', 'Cube.js', 'Ontologies', 'Knowledge Graphs', 'Palantir Foundry'] },
+        { title: 'Vector Databases & AI / GraphRAG', items: ['Milvus', 'Pinecone', 'Qdrant', 'LangChain', 'LlamaIndex', 'GraphRAG', 'Retrieval-Augmented Generation (RAG)', 'Vector Search', 'Embeddings', 'Feature Stores', 'Feature Engineering', 'ML Data Pipelines'] },
+        { title: 'Data Governance, Contracts & Lineage', items: ['YAML Data Contracts', 'Protobuf Data Contracts', 'OpenLineage', 'Atlan', 'Collibra', 'Great Expectations', 'Data Validation', 'Data Profiling', 'Data Quality', 'Data Lineage', 'Reconciliation'] },
+        { title: 'Customer & Enterprise Data Platforms', items: ['Salesforce', 'Salesforce Data 360', 'EHR/EMR', 'Customer Data Platforms', 'REST APIs', 'FastAPI', 'Python Services'] },
+        { title: 'Healthcare Data & Interoperability', items: ['FHIR R4', 'HL7 v2.x', 'C-CDA', 'US Core', 'USCDI', 'SNOMED CT', 'LOINC', 'RxNorm', 'Patient Matching', 'Healthcare Interoperability', 'Clinical Data Normalization'] },
+        { title: 'BI & Analytics', items: ['Power BI', 'Semantic Models', 'Analytical Datasets', 'Data Marts', 'Business Intelligence'] },
+        { title: 'DevOps & DataOps', items: ['Git', 'CI/CD', 'Automated Testing', 'DataOps', 'DevOps', 'Release Automation', 'Production Deployment', 'Production Troubleshooting'] }
+      ];
+
+      function renderSkills(filterText) {
+        var q = (filterText || '').trim().toLowerCase();
+        var grid = document.getElementById('skillsGrid');
+        grid.innerHTML = domains.map(function (d) {
+          var list = q
+            ? d.items.filter(function (item) {
+                return item.toLowerCase().indexOf(q) !== -1 || d.title.toLowerCase().indexOf(q) !== -1;
+              })
+            : d.items;
+          if (!list.length) return '';
+          return '<div class="panel skill-card">' +
+            '<div class="font-display" style="font-weight:700;font-size:1.05rem;color:var(--cyan);">' + d.title + '</div>' +
+            '<div class="chip-wrap">' + list.map(function (i) { return '<span class="chip">' + i + '</span>'; }).join('') + '</div>' +
+          '</div>';
+        }).join('');
+      }
+      renderSkills('');
+      document.getElementById('skillSearch').addEventListener('input', function (e) {
+        renderSkills(e.target.value);
+      });
+
+      // 5. Copy Buttons
+      document.getElementById('copyEmailBtn').addEventListener('click', function () {
+        safeCopy('shawnsalem.it01@gmail.com', 'Copied Email: shawnsalem.it01@gmail.com');
+      });
+      document.getElementById('copyPhoneBtn').addEventListener('click', function () {
+        safeCopy('+1 (475) 285-9656', 'Copied Phone: +1 (475) 285-9656');
+      });
+    })();
+  </script>
+</body>
+</html>
